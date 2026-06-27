@@ -1,0 +1,22 @@
+export const site = {
+  // Placeholder — swap for the real number, country code first, NO leading "+".
+  whatsappNumber: "91XXXXXXXXXX",
+  instagramHandle: "alorsangsar",
+  instagramUrl: "https://instagram.com/alorsangsar",
+  city: "Kolkata",
+  tagline: "Hand-painted treasures, made one at a time.",
+  blessingBn: "আপনার ঘর আলোয় ভরে উঠুক", // "May your home fill with light"
+};
+
+/** WhatsApp deep link with a warm English+Bengali pre-filled order message. */
+export function whatsappOrderLink(pieceName: string, size?: string): string {
+  const sizePart = size ? ` (${size})` : "";
+  const message = `Hi! আমি অর্ডার করতে চাই — ${pieceName}${sizePart} ✨`;
+  return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+/** WhatsApp deep link for a general enquiry (nav / footer). */
+export function whatsappGeneralLink(): string {
+  const message = `Hi AloRSangsar! আমি আপনাদের শিল্পকর্ম সম্পর্কে জানতে চাই ✨`;
+  return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
