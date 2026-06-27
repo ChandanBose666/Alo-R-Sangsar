@@ -7,17 +7,17 @@ const { items } = Astro.props;
 ---
 
 <nav
-  class="flex text-xs text-gray-400 mb-8 uppercase tracking-widest items-center"
+  class="flex text-xs text-ink/50 mb-8 uppercase tracking-widest items-center"
 >
   {
     items.map((item, index) => (
       <>
         {item.href ? (
-          <a href={item.href} class="hover:text-black transition-colors">
+          <a href={item.href} class="hover:text-terracotta transition-colors">
             {item.label}
           </a>
         ) : (
-          <span class="text-gray-900 font-bold">{item.label}</span>
+          <span class="text-ink font-bold">{item.label}</span>
         )}
         {index < items.length - 1 && (
           <svg

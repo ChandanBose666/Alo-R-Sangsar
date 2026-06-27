@@ -10,7 +10,7 @@ const { mainImage, images, title } = Astro.props;
 
 <div class="space-y-6">
   <div
-    class="relative bg-gray-50 rounded-xl overflow-hidden aspect-square group cursor-zoom-in"
+    class="relative bg-white/50 border border-gold/40 rounded-2xl overflow-hidden aspect-square group cursor-zoom-in"
   >
     <img
       id="main-image"
@@ -21,10 +21,10 @@ const { mainImage, images, title } = Astro.props;
 
     <!-- Zoom Button -->
     <button
-      class="absolute top-6 right-6 p-3 bg-white border border-gray-100 rounded-lg shadow-sm hover:shadow-md transition-all active:scale-95"
+      class="absolute top-6 right-6 p-3 bg-canvas border border-gold/40 rounded-lg shadow-sm hover:shadow-md transition-all active:scale-95"
     >
       <svg
-        class="w-5 h-5 text-gray-900"
+        class="w-5 h-5 text-ink"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -41,10 +41,10 @@ const { mainImage, images, title } = Astro.props;
     <!-- Navigation Arrows -->
     <button
       id="prev-image"
-      class="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-white/80 backdrop-blur-sm rounded-full opacity-0 group-hover:opacity-100 transition-all hover:bg-white shadow-sm -translate-x-4 group-hover:translate-x-0 z-10"
+      class="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-canvas/80 backdrop-blur-sm rounded-full opacity-0 group-hover:opacity-100 transition-all hover:bg-canvas shadow-sm -translate-x-4 group-hover:translate-x-0 z-10"
     >
       <svg
-        class="w-6 h-6 text-gray-900"
+        class="w-6 h-6 text-ink"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -57,10 +57,10 @@ const { mainImage, images, title } = Astro.props;
     </button>
     <button
       id="next-image"
-      class="absolute right-4 top-1/2 -translate-y-1/2 p-3 bg-white/80 backdrop-blur-sm rounded-full opacity-0 group-hover:opacity-100 transition-all hover:bg-white shadow-sm translate-x-4 group-hover:translate-x-0 z-10"
+      class="absolute right-4 top-1/2 -translate-y-1/2 p-3 bg-canvas/80 backdrop-blur-sm rounded-full opacity-0 group-hover:opacity-100 transition-all hover:bg-canvas shadow-sm translate-x-4 group-hover:translate-x-0 z-10"
     >
       <svg
-        class="w-6 h-6 text-gray-900"
+        class="w-6 h-6 text-ink"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -84,7 +84,7 @@ const { mainImage, images, title } = Astro.props;
         <button
           data-img-src={img}
           data-index={index}
-          class={`thumb-btn flex-shrink-0 w-24 h-24 rounded-lg bg-gray-50 p-2 border-2 transition-all ${index === 0 ? "border-black" : "border-transparent hover:border-gray-300"}`}
+          class={`thumb-btn flex-shrink-0 w-24 h-24 rounded-lg bg-white/50 p-2 border-2 transition-all ${index === 0 ? "border-terracotta" : "border-transparent hover:border-gold"}`}
         >
           <img
             src={img}
@@ -137,7 +137,7 @@ const { mainImage, images, title } = Astro.props;
 
       thumbBtns.forEach((btn, i) => {
         if (i === currentIndex) {
-          btn.classList.add("border-black");
+          btn.classList.add("border-terracotta");
           btn.classList.remove("border-transparent");
           btn.scrollIntoView({
             behavior: "smooth",
@@ -145,7 +145,7 @@ const { mainImage, images, title } = Astro.props;
             inline: "center",
           });
         } else {
-          btn.classList.remove("border-black");
+          btn.classList.remove("border-terracotta");
           btn.classList.add("border-transparent");
         }
       });
