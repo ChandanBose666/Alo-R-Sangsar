@@ -1,12 +1,67 @@
 @import "tailwindcss";
 
-@font-face {
-    font-family: 'Tagesschrift';
-    src: url('/font/Tagesschrift/Tagesschrift-Regular.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
+/* ---- Design tokens (Studio & Story, warmed) ---- */
+@theme {
+  --color-canvas: #f2e8d5;
+  --color-ink: #2c2622;
+  --color-terracotta: #b5462e;
+  --color-marigold: #e0a436;
+  --color-emerald: #1f5c44;
+  --color-ruby: #8e2d3f;
+  --color-gold: #c99a3c;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", "Hind Siliguri", system-ui, sans-serif;
+  --font-bengali: "Baloo Da 2", "Hind Siliguri", cursive;
 }
 
-html, body {
-    font-family: 'Tagesschrift', sans-serif;
+/* ---- Base ---- */
+html,
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: var(--color-canvas);
+}
+
+/* Subtle warm paper grain on the canvas */
+.paper {
+  background-color: var(--color-canvas);
+  background-image: radial-gradient(
+    rgba(44, 38, 34, 0.035) 1px,
+    transparent 1px
+  );
+  background-size: 4px 4px;
+}
+
+/* Gold hairline divider with a small centered diya/lotus motif (✦) */
+.motif-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--color-gold);
+}
+.motif-divider::before,
+.motif-divider::after {
+  content: "";
+  height: 1px;
+  width: 4rem;
+  background: linear-gradient(
+    to var(--motif-dir, right),
+    transparent,
+    var(--color-gold)
+  );
+}
+.motif-divider::after {
+  --motif-dir: left;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
 }

@@ -33,7 +33,7 @@ const breadcrumbItems = [
 <Layout>
   <Navbar />
 
-  <main class="bg-white min-h-screen pt-24 pb-20">
+  <main class="min-h-screen pt-24 pb-20">
     <div class="container mx-auto px-4">
       <Breadcrumbs items={breadcrumbItems} />
 
@@ -56,13 +56,13 @@ const breadcrumbItems = [
           />
 
           <!-- Description (Brief) -->
-          <p class="text-gray-600 leading-relaxed mb-8">
+          <p class="text-ink/75 leading-relaxed mb-8">
             {product.description}
           </p>
 
-          <PaymentRewards price={product.price} />
+          <PaymentRewards />
 
-          <ProductSelection sizes={product.sizes} />
+          <ProductSelection sizes={product.sizes} title={product.title} />
 
           <ProductStatus />
         </div>
