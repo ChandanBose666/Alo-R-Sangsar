@@ -1,0 +1,23 @@
+---
+const items = [
+  { icon: "✦", label: "Hand-painted" },
+  { icon: "❋", label: "One of a kind" },
+  { icon: "◈", label: "Made to order" },
+  { icon: "✈", label: "Ships across India" },
+];
+---
+
+<section class="border-y border-gold/40 bg-white/30">
+  <div class="container mx-auto px-4 py-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      {
+        items.map((item) => (
+          <div class="flex flex-col items-center gap-1">
+            <span class="text-2xl text-gold">{item.icon}</span>
+            <span class="font-display text-sm font-semibold text-ink/80">{item.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

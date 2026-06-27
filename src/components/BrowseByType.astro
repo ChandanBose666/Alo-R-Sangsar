@@ -1,0 +1,31 @@
+---
+const tiles = [
+  { label: "Bottle Art", bn: "বোতল শিল্প", img: "/pictures/Standard Bottle.jpeg" },
+  { label: "Wall Art", bn: "দেয়াল শিল্প", img: "/pictures/Circular Cut - Padma.jpeg" },
+  { label: "Devotional", bn: "ভক্তি", img: "/pictures/Standard Bottle - Ganesha.jpeg" },
+];
+---
+
+<section class="container mx-auto px-4 py-12">
+  <div class="motif-divider mb-10"><span class="text-lg">✦</span></div>
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+    {
+      tiles.map((tile) => (
+        <a
+          href="#collection"
+          class="group relative block rounded-2xl overflow-hidden border border-gold/40 bg-white/50 aspect-[5/4]"
+        >
+          <img
+            src={tile.img}
+            alt={tile.label}
+            class="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent p-5 text-canvas">
+            <p class="font-bengali text-base text-marigold">{tile.bn}</p>
+            <p class="font-display text-xl font-semibold">{tile.label}</p>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+</section>
