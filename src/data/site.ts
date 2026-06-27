@@ -1,8 +1,11 @@
 export const site = {
-  // Placeholder — swap for the real number, country code first, NO leading "+".
-  whatsappNumber: "91XXXXXXXXXX",
-  instagramHandle: "alorsangsar",
-  instagramUrl: "https://instagram.com/alorsangsar",
+  // Country code first, NO leading "+".
+  whatsappNumber: "919609479394",
+  instagramHandle: "craftyrupa25",
+  instagramUrl: "https://www.instagram.com/craftyrupa25/",
+  // QR codes for desktop visitors to scan (shown in the footer).
+  whatsappQr: "/pictures/Whatsapp_QR_CODE_PRERANA.png",
+  instagramQr: "/pictures/Instagram_QR_CODE_PRERANA.png",
   city: "Kolkata",
   tagline: "Hand-painted treasures, made one at a time.",
   blessingBn: "আপনার ঘর আলোয় ভরে উঠুক", // "May your home fill with light"

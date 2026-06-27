@@ -24,7 +24,7 @@ const waLink = whatsappGeneralLink();
 
       <div>
         <p class="uppercase tracking-widest text-xs text-ink/50 mb-3 font-display">Find us</p>
-        <div class="flex gap-3">
+        <div class="flex flex-wrap gap-3">
           <a href={waLink} target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-emerald text-canvas px-4 py-2 rounded-full text-sm font-semibold hover:bg-emerald/90 transition-colors">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.99-1.992z"></path></svg>
             WhatsApp
@@ -32,6 +32,18 @@ const waLink = whatsappGeneralLink();
           <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 border border-terracotta text-terracotta px-4 py-2 rounded-full text-sm font-semibold hover:bg-terracotta hover:text-canvas transition-colors">
             Instagram
           </a>
+        </div>
+
+        <!-- QR codes for desktop visitors to scan (hidden on mobile, where tapping is easier) -->
+        <div class="hidden sm:flex gap-5 mt-5">
+          <figure class="text-center">
+            <img src={site.whatsappQr} alt="Scan to chat with us on WhatsApp" width="96" height="96" class="w-24 h-24 rounded-lg border border-gold/40 bg-white p-1.5" />
+            <figcaption class="text-[10px] uppercase tracking-widest text-ink/50 mt-1.5">Scan · WhatsApp</figcaption>
+          </figure>
+          <figure class="text-center">
+            <img src={site.instagramQr} alt="Scan to visit our Instagram" width="96" height="96" class="w-24 h-24 rounded-lg border border-gold/40 bg-white p-1.5" />
+            <figcaption class="text-[10px] uppercase tracking-widest text-ink/50 mt-1.5">Scan · Instagram</figcaption>
+          </figure>
         </div>
       </div>
     </div>
