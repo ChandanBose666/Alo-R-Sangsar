@@ -1,26 +1,28 @@
 ---
-
 ---
 
-<!-- Bottom Info -->
-<div class="mt-8 space-y-4">
-  <div class="flex items-center gap-3 text-sm text-green-600 font-medium">
-    <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
-    In stock | Usually dispatched within 24 hours
+<!-- Made-to-order reassurance + craft trust chips -->
+<div class="mt-8 space-y-5">
+  <div class="flex items-center gap-3 text-sm text-emerald font-medium">
+    <div class="w-2 h-2 rounded-full bg-emerald animate-pulse"></div>
+    Made to order, lovingly — ready in ~5–7 days
   </div>
 
-  <!-- Sale Banner -->
-  <div class="bg-orange-50 p-6 rounded-xl border border-orange-100">
-    <p class="text-xs font-bold text-orange-600 uppercase tracking-widest mb-1">
-      Sale
+  <div class="flex flex-wrap gap-2">
+    {
+      ["Hand-painted", "One of a kind", "Made to order"].map((chip) => (
+        <span class="text-xs font-semibold text-ink/70 border border-gold/50 rounded-full px-3 py-1 bg-white/40">
+          {chip}
+        </span>
+      ))
+    }
+  </div>
+
+  <div class="bg-marigold/10 border border-marigold/40 rounded-2xl p-5">
+    <p class="font-display text-sm font-semibold text-ink mb-1">A little note</p>
+    <p class="text-ink/70 text-sm">
+      Because each piece is painted by hand, slight, beautiful variations are part of
+      the charm — yours will be uniquely yours.
     </p>
-    <p class="text-gray-700 text-sm mb-4">
-      The big January Sale. Prices whilst stocks last.
-    </p>
-    <button
-      class="w-full py-3 bg-white border border-gray-200 text-xs font-bold uppercase tracking-widest hover:bg-gray-50 transition-colors rounded"
-    >
-      Shop All Sale
-    </button>
   </div>
 </div>
