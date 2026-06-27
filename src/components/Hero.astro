@@ -1,10 +1,58 @@
 ---
-
+import { site, whatsappGeneralLink } from "../data/site";
+const waLink = whatsappGeneralLink();
+const heroImage = "/pictures/Premium Design - The Woman.jpeg"; // placeholder
 ---
 
-<section class="text-black text-center py-10 md:py-20">
-  <div class="container mx-auto px-4">
-    <h1 class="text-3xl md:text-5xl font-bold mb-4">Welcome to AloRSangsar</h1>
-    <p class="text-lg md:text-xl">A place to find hope and happiness.</p>
+<section class="container mx-auto px-4 py-12 md:py-20">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <!-- Left: words -->
+    <div class="text-center lg:text-left">
+      <p class="font-bengali text-2xl text-terracotta mb-3">আলোর সংসার</p>
+      <h1 class="font-display text-4xl md:text-6xl font-semibold leading-tight mb-5">
+        Hand-painted treasures,<br />
+        <span class="text-terracotta italic">made one at a time.</span>
+      </h1>
+      <p class="text-lg text-ink/70 mb-8 max-w-md mx-auto lg:mx-0">
+        {site.tagline} Each piece is lovingly painted by hand in {site.city} — no
+        two are ever exactly alike.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center lg:justify-start mb-8">
+        <a
+          href="#collection"
+          class="bg-terracotta text-canvas px-7 py-3.5 rounded-full font-semibold hover:bg-terracotta/90 transition-colors"
+          >Explore the Collection</a
+        >
+        <a
+          href={waLink}
+          target="_blank"
+          rel="noopener"
+          class="border border-emerald text-emerald px-7 py-3.5 rounded-full font-semibold hover:bg-emerald hover:text-canvas transition-colors"
+          >Order on WhatsApp</a
+        >
+      </div>
+      <p class="text-xs uppercase tracking-[0.25em] text-ink/50">
+        Handmade · One of a kind · Made to order
+      </p>
+    </div>
+
+    <!-- Right: art in an arched frame with marigold glow -->
+    <div class="relative flex justify-center">
+      <div
+        class="absolute inset-0 bg-marigold/30 blur-3xl rounded-full scale-90"
+        aria-hidden="true"
+      >
+      </div>
+      <div
+        class="relative bg-white/60 border border-gold/40 shadow-xl shadow-ink/10 overflow-hidden w-full max-w-sm aspect-[4/5]"
+        style="border-radius: 50% 50% 0.75rem 0.75rem / 35% 35% 0.75rem 0.75rem;"
+      >
+        <img
+          src={heroImage}
+          alt="A signature hand-painted piece by AloRSangsar"
+          class="w-full h-full object-contain mix-blend-multiply"
+        />
+      </div>
+    </div>
   </div>
 </section>
