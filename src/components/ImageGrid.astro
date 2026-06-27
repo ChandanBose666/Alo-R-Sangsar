@@ -35,9 +35,9 @@ for (let i = 0; i < products.length; i += itemsPerSlideTablet) {
 <div class="container mx-auto px-4 py-12">
   {title && (
     <div class="text-center mb-12">
-      <p class="font-bengali text-xl text-terracotta mb-1">সংগ্রহ</p>
+      <p class="font-bengali text-xl text-terracotta mb-1" lang="bn">সংগ্রহ</p>
       <h2 class="font-display text-3xl md:text-4xl font-semibold text-ink mb-4">{title}</h2>
-      <div class="motif-divider"><span>✦</span></div>
+      <div class="motif-divider"><span aria-hidden="true">✦</span></div>
     </div>
   )}
 
@@ -204,7 +204,7 @@ for (let i = 0; i < products.length; i += itemsPerSlideTablet) {
                   <span class="font-display text-lg font-bold text-ruby">₹{product.price.toFixed(2)}</span>
                   <span class="text-xs text-ink/40 line-through">₹{product.originalPrice.toFixed(2)}</span>
                 </div>
-                <p class="text-[10px] text-emerald font-semibold mb-4">Save ₹{(product.originalPrice - product.price).toFixed(2)}</p>
+                <p class="text-[10px] text-emerald font-semibold mb-4">Save ₹{(product.originalPrice - product.price).toFixed(2)} ({product.discount})</p>
                 <a
                   href={whatsappOrderLink(product.title)}
                   target="_blank"
