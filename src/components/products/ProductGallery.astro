@@ -21,6 +21,7 @@ const { mainImage, images, title } = Astro.props;
 
     <!-- Zoom Button -->
     <button
+      aria-label="Zoom image"
       class="absolute top-6 right-6 p-3 bg-canvas border border-gold/40 rounded-lg shadow-sm hover:shadow-md transition-all active:scale-95"
     >
       <svg
@@ -41,6 +42,7 @@ const { mainImage, images, title } = Astro.props;
     <!-- Navigation Arrows -->
     <button
       id="prev-image"
+      aria-label="Previous image"
       class="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-canvas/80 backdrop-blur-sm rounded-full opacity-0 group-hover:opacity-100 transition-all hover:bg-canvas shadow-sm -translate-x-4 group-hover:translate-x-0 z-10"
     >
       <svg
@@ -57,6 +59,7 @@ const { mainImage, images, title } = Astro.props;
     </button>
     <button
       id="next-image"
+      aria-label="Next image"
       class="absolute right-4 top-1/2 -translate-y-1/2 p-3 bg-canvas/80 backdrop-blur-sm rounded-full opacity-0 group-hover:opacity-100 transition-all hover:bg-canvas shadow-sm translate-x-4 group-hover:translate-x-0 z-10"
     >
       <svg
