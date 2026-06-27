@@ -66,11 +66,11 @@ class Carousel {
     // Update dots
     this.dots.forEach((dot, i) => {
       if (i === this.currentSlide) {
-        dot.classList.add("bg-gray-900");
-        dot.classList.remove("bg-gray-300");
+        dot.classList.add("bg-ink");
+        dot.classList.remove("bg-ink/20");
       } else {
-        dot.classList.remove("bg-gray-900");
-        dot.classList.add("bg-gray-300");
+        dot.classList.remove("bg-ink");
+        dot.classList.add("bg-ink/20");
       }
     });
 
@@ -90,7 +90,7 @@ class Carousel {
   }
 }
 
-// Initialize carousels and modal when DOM is ready
+// Initialize carousels when DOM is ready
 document.addEventListener("DOMContentLoaded", () => {
   const initCarousels = () => {
     // Look for all desktop, tablet, and mobile carousel containers
@@ -113,49 +113,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Handle Astro's View Transitions if they exist
   document.addEventListener("astro:after-swap", initCarousels);
-
-  const initModal = () => {
-    const modal = document.getElementById('sale-modal');
-    const modalContent = document.getElementById('sale-modal-content');
-    const closeBtn = document.getElementById('close-modal');
-    const saleBadges = document.querySelectorAll('[data-sale-badge]');
-
-    if (!modal || !modalContent) return;
-
-    const openModal = () => {
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      // Force reflow for animation
-      void modal.offsetWidth;
-      modalContent.classList.remove('scale-95', 'opacity-0');
-      modalContent.classList.add('scale-100', 'opacity-100');
-      document.body.style.overflow = 'hidden';
-    };
-
-    const closeModal = () => {
-      modalContent.classList.add('scale-95', 'opacity-0');
-      modalContent.classList.remove('scale-100', 'opacity-100');
-      setTimeout(() => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        document.body.style.overflow = '';
-      }, 300);
-    };
-
-    saleBadges.forEach(badge => {
-      badge.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        openModal();
-      });
-    });
-
-    closeBtn?.addEventListener('click', closeModal);
-    modal?.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-  };
-
-  initModal();
-  document.addEventListener("astro:after-swap", initModal);
 });
