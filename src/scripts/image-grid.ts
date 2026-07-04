@@ -27,6 +27,14 @@ class Carousel {
   }
 
   init() {
+    // Size the slide area to the tallest card (slides are absolutely
+    // positioned, so the container can't derive height from content)
+    this.adjustHeight();
+    window.addEventListener("resize", () => this.adjustHeight());
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => this.adjustHeight());
+    }
+
     // Arrow listeners
     if (this.prevBtn)
       this.prevBtn.addEventListener("click", () =>
@@ -47,6 +55,28 @@ class Carousel {
 
     // Initial render
     this.showSlide(0);
+  }
+
+  adjustHeight() {
+    const inner = this.slides[0]?.parentElement;
+    const outer = inner?.parentElement;
+    if (!inner || !outer) return;
+
+    let tallest = 0;
+    for (const slide of this.slides) {
+      const padding =
+        parseFloat(getComputedStyle(slide).paddingTop) +
+        parseFloat(getComputedStyle(slide).paddingBottom);
+      for (const card of Array.from(slide.children)) {
+        tallest = Math.max(tallest, (card as HTMLElement).offsetHeight + padding);
+      }
+    }
+
+    // Skip when this carousel is hidden at the current breakpoint
+    if (tallest > 0) {
+      inner.style.minHeight = `${tallest}px`;
+      outer.style.minHeight = `${tallest}px`;
+    }
   }
 
   showSlide(index: number) {
