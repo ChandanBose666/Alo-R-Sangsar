@@ -1,6 +1,6 @@
 ---
 import allProducts from "../data/products.json";
-import { whatsappOrderLink } from "../data/site";
+import ProductCard from "./ProductCard.astro";
 
 interface Props {
   products?: any[];
@@ -43,53 +43,13 @@ for (let i = 0; i < products.length; i += itemsPerSlideTablet) {
 
   <!-- Desktop Carousel (5 columns) -->
   <div id={`desktop-carousel-${instanceId}`} class="desktop-carousel-container hidden xl:block relative group mb-12" data-instance={instanceId}>
-    <div class="relative overflow-hidden min-h-[620px]">
-      <div class="relative w-full min-h-[620px]">
+    <div class="relative overflow-hidden min-h-[540px]">
+      <div class="relative w-full min-h-[540px]">
         {
           slidesDesktop.map((slideProducts) => (
-            <div data-slide class="absolute inset-0 transition-opacity duration-500 ease-in-out grid grid-cols-5 gap-6 p-2 opacity-0">
+            <div data-slide class="absolute inset-0 transition-opacity duration-500 ease-in-out grid grid-cols-5 gap-6 p-2 items-start opacity-0">
               {slideProducts.map((product) => (
-                <div class="flex flex-col h-full bg-white group/card">
-                  <a href={`/products/${product.id}`} class="relative aspect-[4/5] rounded-lg bg-white/50 overflow-hidden mb-4 block group/img">
-                    {product.badge && (
-                      <span class="absolute top-3 left-3 bg-emerald text-canvas text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider z-10">
-                        {product.badge}
-                      </span>
-                    )}
-                    <button class="absolute top-3 right-3 text-ink/40 hover:text-ruby transition-colors z-10" aria-label="Save to favourites" onclick="event.preventDefault()">
-                      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
-                    </button>
-                    <img src={product.imageUrl} alt={product.title} class="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 group-hover/img:scale-105" />
-                  </a>
-
-                  <div class="flex flex-col flex-grow">
-                    <a href={`/products/${product.id}`} class="hover:text-terracotta transition-colors">
-                      <h3 class="font-display text-sm font-semibold text-ink line-clamp-2 mb-1 min-h-[40px]">{product.title}</h3>
-                    </a>
-
-                    <p class="text-[11px] text-ink/50 mb-2">
-                      {product.reviewsCount > 0 ? `Loved by ${product.reviewsCount} customers` : "New arrival"}
-                    </p>
-
-                    <div class="mt-auto">
-                      <div class="flex items-baseline gap-2 mb-1">
-                        <span class="font-display text-lg font-bold text-ruby">₹{product.price.toFixed(2)}</span>
-                        <span class="text-sm text-ink/40 line-through">₹{product.originalPrice.toFixed(2)}</span>
-                      </div>
-                      <p class="text-xs text-emerald font-semibold mb-4">
-                        Save ₹{(product.originalPrice - product.price).toFixed(2)} ({product.discount})
-                      </p>
-                      <a
-                        href={whatsappOrderLink(product.title)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="block text-center w-full bg-terracotta text-canvas py-3 text-xs font-bold uppercase tracking-widest hover:bg-terracotta/90 transition-colors rounded-full"
-                      >
-                        Order on WhatsApp
-                      </a>
-                    </div>
-                  </div>
-                </div>
+                <ProductCard product={product} />
               ))}
             </div>
           ))
@@ -119,48 +79,13 @@ for (let i = 0; i < products.length; i += itemsPerSlideTablet) {
 
   <!-- Tablet Carousel (3 columns) -->
   <div id={`tablet-carousel-${instanceId}`} class="tablet-carousel-container hidden md:block xl:hidden relative group mb-12" data-instance={instanceId}>
-    <div class="relative overflow-hidden min-h-[580px]">
-      <div class="relative w-full min-h-[580px]">
+    <div class="relative overflow-hidden min-h-[560px]">
+      <div class="relative w-full min-h-[560px]">
         {
           slidesTablet.map((slideProducts) => (
-            <div data-slide class="absolute inset-0 transition-opacity duration-500 ease-in-out grid grid-cols-3 gap-6 p-2 opacity-0">
+            <div data-slide class="absolute inset-0 transition-opacity duration-500 ease-in-out grid grid-cols-3 gap-6 p-2 items-start opacity-0">
               {slideProducts.map((product) => (
-                <div class="flex flex-col h-full bg-white group/card">
-                  <a href={`/products/${product.id}`} class="relative aspect-[4/5] rounded-lg bg-white/50 overflow-hidden mb-4 block group/img">
-                    <span class="absolute top-3 left-3 bg-emerald text-canvas text-[10px] font-bold px-3 py-1 rounded-full uppercase z-10">Offer</span>
-                    <button class="absolute top-3 right-3 text-ink/40 hover:text-ruby transition-colors z-10" aria-label="Save to favourites" onclick="event.preventDefault()">
-                      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
-                    </button>
-                    <img src={product.imageUrl} alt={product.title} class="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 group-hover/img:scale-105" />
-                  </a>
-                  <div class="flex flex-col flex-grow">
-                    <a href={`/products/${product.id}`} class="hover:text-terracotta transition-colors">
-                      <h3 class="font-display text-sm font-semibold text-ink line-clamp-2 mb-1 min-h-[40px]">{product.title}</h3>
-                    </a>
-
-                    <p class="text-[11px] text-ink/50 mb-2">
-                      {product.reviewsCount > 0 ? `Loved by ${product.reviewsCount} customers` : "New arrival"}
-                    </p>
-
-                    <div class="mt-auto">
-                      <div class="flex items-baseline gap-2 mb-1">
-                        <span class="font-display text-lg font-bold text-ruby">₹{product.price.toFixed(2)}</span>
-                        <span class="text-sm text-ink/40 line-through">₹{product.originalPrice.toFixed(2)}</span>
-                      </div>
-                      <p class="text-xs text-emerald font-semibold mb-4">
-                        Save ₹{(product.originalPrice - product.price).toFixed(2)} ({product.discount})
-                      </p>
-                      <a
-                        href={whatsappOrderLink(product.title)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="block text-center w-full bg-terracotta text-canvas py-3 text-xs font-bold uppercase tracking-widest hover:bg-terracotta/90 transition-colors rounded-full"
-                      >
-                        Order on WhatsApp
-                      </a>
-                    </div>
-                  </div>
-                </div>
+                <ProductCard product={product} />
               ))}
             </div>
           ))
@@ -184,35 +109,13 @@ for (let i = 0; i < products.length; i += itemsPerSlideTablet) {
 
   <!-- Mobile Carousel (1 column) -->
   <div id={`mobile-carousel-${instanceId}`} class="mobile-carousel-container md:hidden relative group" data-instance={instanceId}>
-    <div class="relative overflow-hidden min-h-[550px]">
-      <div class="relative w-full min-h-[550px]">
+    <div class="relative overflow-hidden min-h-[540px]">
+      <div class="relative w-full min-h-[540px]">
         {
           products.map((product) => (
-            <div data-slide class="absolute inset-0 transition-opacity duration-500 ease-in-out p-2 opacity-0 flex justify-center">
-              <div class="w-full max-w-[300px] flex flex-col bg-white">
-                <a href={`/products/${product.id}`} class="relative aspect-[4/5] rounded-lg bg-white/50 overflow-hidden mb-4 block group/img w-full shrink-0">
-                  <span class="absolute top-3 left-3 bg-emerald text-canvas text-[10px] font-bold px-3 py-1 rounded-full uppercase z-10">Offer</span>
-                  <img src={product.imageUrl} alt={product.title} class="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 group-hover/img:scale-105" />
-                </a>
-                <a href={`/products/${product.id}`} class="hover:text-terracotta transition-colors">
-                  <h3 class="font-display text-sm font-semibold text-ink line-clamp-2 mb-1 text-center">{product.title}</h3>
-                </a>
-                <p class="text-[11px] text-ink/50 mb-2 text-center">
-                  {product.reviewsCount > 0 ? `Loved by ${product.reviewsCount} customers` : "New arrival"}
-                </p>
-                <div class="flex items-baseline gap-2 mb-1">
-                  <span class="font-display text-lg font-bold text-ruby">₹{product.price.toFixed(2)}</span>
-                  <span class="text-xs text-ink/40 line-through">₹{product.originalPrice.toFixed(2)}</span>
-                </div>
-                <p class="text-[10px] text-emerald font-semibold mb-4">Save ₹{(product.originalPrice - product.price).toFixed(2)} ({product.discount})</p>
-                <a
-                  href={whatsappOrderLink(product.title)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="block text-center w-full bg-terracotta text-canvas py-3 text-xs font-bold uppercase tracking-widest hover:bg-terracotta/90 transition-colors rounded-full"
-                >
-                  Order on WhatsApp
-                </a>
+            <div data-slide class="absolute inset-0 transition-opacity duration-500 ease-in-out p-2 opacity-0 flex items-start justify-center">
+              <div class="w-full max-w-[300px]">
+                <ProductCard product={product} />
               </div>
             </div>
           ))
