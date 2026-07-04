@@ -3,9 +3,8 @@ export const site = {
   whatsappNumber: "919609479394",
   instagramHandle: "craftyrupa25",
   instagramUrl: "https://www.instagram.com/craftyrupa25/",
-  // QR codes for desktop visitors to scan (shown in the footer).
+  // QR code shown in the footer's desktop WhatsApp modal.
   whatsappQr: "/pictures/Whatsapp_QR_CODE_PRERANA.png",
-  instagramQr: "/pictures/Instagram_QR_CODE_PRERANA.png",
   city: "Kolkata",
   tagline: "Hand-painted treasures, made one at a time.",
   blessingBn: "আপনার ঘর আলোয় ভরে উঠুক", // "May your home fill with light"
